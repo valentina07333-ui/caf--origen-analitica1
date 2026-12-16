@@ -136,7 +136,48 @@ function totalCiudadUnaPasada(ventas,ciudad){
         let venta=ventas[i];
         let ciudadVenta=normalizarTexto(venta.ciudad);
         if (venta.cantidad>0 && ciudadVenta==buscada){
-            suma=suma+
+            suma=suma+valorVenta(venta);
         }
     }
+    return suma;
 }
+function totalCiudadCadena(ventas,ciudad){
+    let buscada =normalizarTexto(ciudad);
+    return ventas
+    .map(function(venta){
+        return{
+            venta:venta,
+            ciudad:normalizarTexto(venta.ciudad)
+        };
+    })
+    .filter(function(dato){
+        return dato.venta.cantidad>0 && dato.ciudad==buscada;
+    })
+    .map(function(dato){
+        return valorVenta(dato.venta);
+    })
+    .reduce(function(suma,valor){
+        return suma+valor;
+    },0);
+}
+
+function convertirNombreCiudad(ciudad){
+    let texto=normalizarTexto(ciudad);
+    return texto.charAt(0).toupperCase()+texto.slice(1);
+}
+function totalPorCiudad(ventas){
+    let resultado={};
+
+    for(let i=0;i<ventas.length; i++){
+        let venta=ventas[i];
+        if(venta.cantidad>0){
+            let ciudad=convertirNombreCiudad(venta.ciudad);
+            if(resultado[ciudad]==null){
+                resultado[ciudad]=0;
+            }
+            resultado[ciudad]=resultado[ciudad]+valorVenta(venta);
+        }
+    }
+    return resultado;
+}
+
